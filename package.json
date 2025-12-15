@@ -1,0 +1,45 @@
+{
+  "name": "bunfun",
+  "version": "0.0.1",
+  "module": "index.ts",
+  "author": {
+    "name": "involvex"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/involvex/bunfun.git"
+  },
+  "type": "module",
+  "private": true,
+  "bin": {
+    "bunfun": "bin/bunfun.ts"
+  },
+  "scripts": {
+    "build": "bun build bin/bunfun.ts --target bun --minify --outfile dist/bunfun.js",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs,.cjs -c eslint.config.ts",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs,.cjs --fix -c eslint.config.ts",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write . ",
+    "format:check": "prettier --check .",
+    "prebuild": "bun run format && bun run lint && bun run typecheck",
+    "test": "bun test",
+    "start": "bun run bin/bunfun.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "@eslint/json": "^0.14.0",
+    "@eslint/markdown": "^7.5.1",
+    "@types/bun": "latest",
+    "eslint": "^9.39.2",
+    "globals": "^16.5.0",
+    "typescript-eslint": "^8.49.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "jiti": "^2.6.1",
+    "string-width": "^8.1.0",
+    "tuix": "latest"
+  }
+}
