@@ -24,12 +24,16 @@ export async function runDoctor() {
 
   if (result.issues.length > 0) {
     console.log("\n🚨 Issues found:");
-    result.issues.forEach(issue => console.log(`  • ${issue}`));
+    for (const issue of result.issues) {
+      console.log(`  • ${issue}`);
+    }
   }
 
   if (result.suggestions.length > 0) {
     console.log("\n💡 Suggestions:");
-    result.suggestions.forEach(suggestion => console.log(`  • ${suggestion}`));
+    for (const suggestion of result.suggestions) {
+      console.log(`  • ${suggestion}`);
+    }
   }
 
   if (!result.bunReady) {

@@ -16,8 +16,8 @@
   },
   "scripts": {
     "build": "bun build bin/bunfun.ts --target bun --minify --outfile dist/bunfun.js",
-    "lint": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs,.cjs -c eslint.config.ts",
-    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs,.cjs --fix -c eslint.config.ts",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs,.cjs -c eslint.config.ts --ignore-pattern dist",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx,.mjs,.cjs --fix -c eslint.config.ts --ignore-pattern dist",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write . ",
     "format:check": "prettier --check .",

@@ -38,6 +38,15 @@ export async function run() {
       }
       break;
 
+    case "version":
+    case "--version":
+    case "-v": {
+      const { showversion } = await import("./commands/version");
+      showversion();
+      return; // Exit after showing version
+    }
+    // break;
+
     case "tui":
       {
         const { runTui } = await import("./commands/tui");
@@ -58,6 +67,7 @@ Usage: bunfun <command>
 
 Commands:
   init      Create a new Bun project
+  version   Show bunfun version
   convert   Convert an existing project to Bun
   doctor    Diagnose project for Bun compatibility
   tui       Launch TUI playground (experimental)
@@ -67,6 +77,7 @@ Options:
 
 Examples:
   bunfun init        # Create new project
+  bunfun version     # Show bunfun version
   bunfun convert     # Convert existing project
   bunfun doctor      # Check project health
   bunfun tui         # Launch TUI interface
