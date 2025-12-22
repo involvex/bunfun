@@ -10,7 +10,6 @@
     "url": "https://github.com/involvex/bunfun.git"
   },
   "type": "module",
-  "private": true,
   "bin": {
     "bunfun": "bin/bunfun.ts"
   },

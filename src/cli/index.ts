@@ -34,7 +34,7 @@ export async function run() {
     case "doctor":
       {
         const { runDoctor } = await import("./commands/doctor");
-        await runDoctor();
+        await runDoctor(args.slice(1));
       }
       break;
 
@@ -63,7 +63,7 @@ export async function run() {
 
 function showHelp() {
   console.log(`
-Usage: bunfun <command>
+Usage: bunfun <command> [options]
 
 Commands:
   init      Create a new Bun project
@@ -72,15 +72,23 @@ Commands:
   doctor    Diagnose project for Bun compatibility
   tui       Launch TUI playground (experimental)
 
-Options:
-  --help, -h    Show this help message
+Doctor Command Options:
+  --process <command>    Analyze a running process or start one for analysis
+  --file <path>          Analyze specific file (package.json, tsconfig.json, etc.)
+  --output <path>        Save analysis report to file (JSON format)
+  --format <json|text>   Output format (default: text for console, json for file)
+  --watch                Monitor process in real-time (for process analysis)
 
 Examples:
-  bunfun init        # Create new project
-  bunfun version     # Show bunfun version
-  bunfun convert     # Convert existing project
-  bunfun doctor      # Check project health
-  bunfun tui         # Launch TUI interface
+  bunfun init                           # Create new project
+  bunfun version                        # Show bunfun version
+  bunfun convert                        # Convert existing project
+  bunfun doctor                         # Check project health
+  bunfun doctor --process "bun run dev" # Analyze running process
+  bunfun doctor --file package.json     # Analyze specific file
+  bunfun doctor --output report.json    # Save analysis to file
+  bunfun doctor --watch                 # Monitor process in real-time
+  bunfun tui                            # Launch TUI interface
 
 For more information, visit: https://github.com/involvex/bunfun
       `);
