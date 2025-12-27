@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync } from "fs";
 
 export function readPackageJson(): Record<string, unknown> {
   if (!existsSync("package.json")) {

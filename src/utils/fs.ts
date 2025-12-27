@@ -5,7 +5,7 @@ import {
   writeFileSync,
   copyFileSync,
   unlinkSync,
-} from "node:fs";
+} from "fs";
 import { join } from "node:path";
 
 export { existsSync, unlinkSync };

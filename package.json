@@ -37,8 +37,14 @@
     "typescript": "^5"
   },
   "dependencies": {
+    "@types/taskkill": "^5.0.3",
+    "baojs": "^0.2.1",
+    "ctx": "^0.3.0",
+    "html": "^1.0.0",
     "jiti": "^2.6.1",
+    "serve-static-bun": "^0.5.3",
     "string-width": "^8.1.0",
+    "taskkill": "^5.0.0",
     "tuix": "latest"
   }
 }

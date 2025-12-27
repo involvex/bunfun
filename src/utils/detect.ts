@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync } from "fs";
 
 export function detectPackageManager() {
   if (existsSync("package-lock.json")) return "npm";

@@ -1,6 +1,7 @@
 import { spawn, exec } from "node:child_process";
 import { promisify } from "node:util";
 import { platform } from "node:os";
+import { taskkill } from "taskkill";
 
 const execAsync = promisify(exec);
 
@@ -89,8 +90,8 @@ export async function analyzeProcessCommand(
 async function getProcessMetrics(pid: number): Promise<ProcessMetrics> {
   try {
     // Check if process is still running
-    process.kill(pid, 0);
-
+    // process.kill(pid, 0);
+    taskkill(pid);
     // Get memory and CPU metrics using platform-specific commands
     if (platform() === "win32") {
       // Windows: use tasklist

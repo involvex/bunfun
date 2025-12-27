@@ -5,7 +5,8 @@ import {
   analyzeProcessCommand,
   type ProcessAnalysis,
 } from "../../utils/process";
-import { writeFileSync, readFileSync } from "node:fs";
+import * as process from "node:process";
+import { writeFileSync, readFileSync } from "fs";
 
 interface DoctorOptions {
   process?: string;
