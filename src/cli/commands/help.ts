@@ -5,12 +5,12 @@ export async function showHelp() {
 Usage: bunfun <command> [options]
 
 Commands:
-  init      Create a new Bun project
-  version   Show bunfun version
-  convert   Convert an existing project to Bun
-  doctor    Diagnose project for Bun compatibility
-  tui       Launch TUI playground (experimental)
-  serve     Serve a static Folder
+  init            Create a new Bun project
+  version         Show bunfun version
+  convert         Convert an existing project to Bun
+  doctor          Diagnose project for Bun compatibility
+  tui             Launch TUI playground (experimental)
+  serve <dir>     Serve a static Folder
 
 Doctor Command Options:
   --process <command>    Analyze a running process or start one for analysis
@@ -20,9 +20,11 @@ Doctor Command Options:
   --watch                Monitor process in real-time (for process analysis)
 
 Serve Command Options:
-  --port <number>        Port to serve on (default: 3000)
+  --port <number>        Port to serve on (default: 3030)
   --dir <path>           Directory to serve (default: current directory)
   --host <host>          Host to bind to (default: localhost)
+  --help                 Show this help message
+  --list -l              Enable directory files listing
 
 Examples:
   bunfun init                           # Create new project
@@ -34,6 +36,10 @@ Examples:
   bunfun doctor --output report.json    # Save analysis to file
   bunfun doctor --watch                 # Monitor process in real-time
   bunfun tui                            # Launch TUI interface
+  bunfun serve                          # Serve current directory
+  bunfun serve --port 3000              # Serve on port 3000
+  bunfun serve --dir C:\\my-project      # Serve directory my-project
+  bunfun serve -h 0.0.0.0 public -l     # Serve 'public' directory on all interfaces with listing
 
 For more information, visit: https://github.com/involvex/bunfun
       `);
